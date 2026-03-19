@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friends Story</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(135deg, #ffd6e0, #ffe6f0);
+  overflow: hidden;
+}
+
+#startScreen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  background: #ff66a3;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+#scene {
+  display: none;
+  position: relative;
+  height: 100vh;
+}
+
+.girl {
+  position: absolute;
+  bottom: 50px;
+}
+
+.you { left: 20%; transform: scaleY(1.2); }
+.bestie { right: 20%; }
+
+.head {
+  width: 60px;
+  height: 60px;
+  background: #ffcc99;
+  border-radius: 50%;
+  position: relative;
+}
+
+.body {
+  width: 50px;
+  height: 100px;
+  background: #ff99cc;
+  border-radius: 15px;
+  margin: auto;
+}
+
+.long-hair {
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 70px;
+  height: 90px;
+  background: black;
+  border-radius: 40px;
+  z-index: -1;
+}
+
+.short-hair {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  width: 50px;
+  height: 45px;
+  background: black;
+  border-radius: 25px;
+  z-index: -1;
+}
+
+.text-box {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  text-align: center;
+  font-size: 26px;
+  padding: 0 20px;
+}
+
+.fade { animation: fade 1s; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.walk { animation: walk 2s infinite alternate ease-in-out; }
+@keyframes walk { from { transform: translateX(0); } to { transform: translateX(25px); } }
+
+.swing {
+  animation: swing 1.5s infinite alternate ease-in-out;
+}
+@keyframes swing {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+.ride {
+  animation: ride 2s infinite linear;
+}
+@keyframes ride {
+  from { left: -100px; }
+  to { left: 100%; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="startScreen">
+  <h1>💖 Our 13 Year Story 💖</h1>
+  <button onclick="startStory()">Play</button>
+</div>
+
+<div id="scene">
+
+<div class="text-box" id="text"></div>
+
+<div class="girl you" id="you">
+  <div class="head"><div class="short-hair"></div></div>
+  <div class="body"></div>
+</div>
+
+<div class="girl bestie" id="bestie">
+  <div class="head"><div class="long-hair"></div></div>
+  <div class="body"></div>
+</div>
+
+</div>
+
+<script>
+const story = [
+  { text: "It’s been 13 years… since KG 🥺", action: "walk" },
+  { text: "You taught me how to spell mango 🥭", action: "walk" },
+  { text: "We sat on the last bench and laughed 😂", action: "walk" },
+  { text: "We walked to wash hands after lunch 💕", action: "walk" },
+  { text: "We played and swung together 🛝", action: "swing" },
+  { text: "We went home after tution on our scooties 🛵", action: "ride" },
+  { text: "Side by side… talking all the way 💖", action: "ride" },
+  { text: "You were always there for me 🤍", action: "walk" },
+  { text: "In a room full of people… you shine ✨", action: "walk" },
+  { text: "You are my star 💫", action: "walk" },
+  { text: "Happy Birthday to my beautiful best friend 💖", action: "walk" }
+];
+
+let i = 0;
+
+function startStory() {
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('scene').style.display = 'block';
+  showScene();
+}
+
+function showScene() {
+  const text = document.getElementById('text');
+  const you = document.getElementById('you');
+  const bestie = document.getElementById('bestie');
+
+  text.classList.remove('fade');
+  void text.offsetWidth;
+  text.classList.add('fade');
+  text.innerText = story[i].text;
+
+  you.className = 'girl you ' + story[i].action;
+  bestie.className = 'girl bestie ' + story[i].action;
+
+  i++;
+  if (i < story.length) {
+    setTimeout(showScene, 3000);
+  }
+}
+</script>
+
+</body>
+</html>
